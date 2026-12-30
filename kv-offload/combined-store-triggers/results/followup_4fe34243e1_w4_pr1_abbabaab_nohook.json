@@ -1,0 +1,386 @@
+[
+  {
+    "run_id": "fe8e0345d9f3",
+    "variant": "BASE",
+    "slot_idx": 0,
+    "vllm_source_path": "<venv-base>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-base>/bin/python",
+      "has_submit_before_forward": false,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "b54e3eeb4f812d8a"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "51a1b5ab577ce7d1"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 241.0,
+    "wall_s": 22.406,
+    "preemptions_total": 1,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 470.937
+  },
+  {
+    "run_id": "92c9eee6b85a",
+    "variant": "PR1",
+    "slot_idx": 1,
+    "vllm_source_path": "<venv-pr1>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-pr1>/bin/python",
+      "has_submit_before_forward": true,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "a4f4d47ca91ba390"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "bf0b774ad3788609"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 260.31,
+    "wall_s": 20.744,
+    "preemptions_total": 1,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 531.504
+  },
+  {
+    "run_id": "f8c9029ac4fd",
+    "variant": "PR1",
+    "slot_idx": 2,
+    "vllm_source_path": "<venv-pr1>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-pr1>/bin/python",
+      "has_submit_before_forward": true,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "a4f4d47ca91ba390"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "bf0b774ad3788609"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 219.4,
+    "wall_s": 24.613,
+    "preemptions_total": 0,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 467.349
+  },
+  {
+    "run_id": "70b39c52b557",
+    "variant": "BASE",
+    "slot_idx": 3,
+    "vllm_source_path": "<venv-base>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-base>/bin/python",
+      "has_submit_before_forward": false,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "b54e3eeb4f812d8a"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "51a1b5ab577ce7d1"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 239.26,
+    "wall_s": 22.57,
+    "preemptions_total": 0,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 448.438
+  },
+  {
+    "run_id": "5c81d371c5ec",
+    "variant": "PR1",
+    "slot_idx": 4,
+    "vllm_source_path": "<venv-pr1>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-pr1>/bin/python",
+      "has_submit_before_forward": true,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "a4f4d47ca91ba390"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "bf0b774ad3788609"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 220.67,
+    "wall_s": 24.471,
+    "preemptions_total": 2,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 490.89
+  },
+  {
+    "run_id": "77b8252b4e07",
+    "variant": "BASE",
+    "slot_idx": 5,
+    "vllm_source_path": "<venv-base>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-base>/bin/python",
+      "has_submit_before_forward": false,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "b54e3eeb4f812d8a"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "51a1b5ab577ce7d1"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 220.31,
+    "wall_s": 24.511,
+    "preemptions_total": 2,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 392.58
+  },
+  {
+    "run_id": "b0b4bb4ecb15",
+    "variant": "BASE",
+    "slot_idx": 6,
+    "vllm_source_path": "<venv-base>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-base>/bin/python",
+      "has_submit_before_forward": false,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "b54e3eeb4f812d8a"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "51a1b5ab577ce7d1"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 228.06,
+    "wall_s": 23.678,
+    "preemptions_total": 1,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 572.142
+  },
+  {
+    "run_id": "2ee922a8280d",
+    "variant": "PR1",
+    "slot_idx": 7,
+    "vllm_source_path": "<venv-pr1>/lib/python3.14/site-packages/vllm/__init__.py",
+    "executor_backend_requested": "uni",
+    "executor_backend": "uni",
+    "executor_classes_engine": [],
+    "async_scheduling": true,
+    "probe_enabled": false,
+    "hook_enabled": false,
+    "code_provenance": {
+      "python_executable": "<venv-pr1>/bin/python",
+      "has_submit_before_forward": true,
+      "has_pending_transfers": false,
+      "modules": {
+        "vllm.v1.worker.gpu.kv_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+          "sha16": "2278dfc9a5e46ed2"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+          "sha16": "00f0c49f9ce35b76"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+          "sha16": "a4f4d47ca91ba390"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+          "sha16": "bf0b774ad3788609"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+          "sha16": "4e9262885d669dda"
+        },
+        "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+          "path": "<venv-pr1>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+          "sha16": "bdbfd853e7264d2d"
+        }
+      }
+    },
+    "output_tok_per_s": 233.99,
+    "wall_s": 23.078,
+    "preemptions_total": 2,
+    "double_preempt_victims": 0,
+    "max_token_gap_p95_ms": 484.946
+  }
+]

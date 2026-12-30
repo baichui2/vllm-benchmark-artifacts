@@ -1,0 +1,159 @@
+{
+  "run_id": "77b8252b4e07",
+  "trace": "w4",
+  "trace_sha256": "38793fd4f53d1fa64986ce506416bc6a4ca370d116047e89e3dfeb3b66742d16",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "mode": "prompt_only",
+  "variant": "BASE",
+  "executor_backend_requested": "uni",
+  "executor_backend_resolved": "uni",
+  "async_scheduling": true,
+  "scheduler_cls": "default",
+  "probe_enabled": false,
+  "hook_enabled": false,
+  "slot_idx": 5,
+  "vllm_version": "0.36.0rc1.dev1152+g4fe34243e",
+  "vllm_source_path": "<venv-base>/lib/python3.14/site-packages/vllm/__init__.py",
+  "code_provenance": {
+    "python_executable": "<venv-base>/bin/python",
+    "has_submit_before_forward": false,
+    "has_pending_transfers": false,
+    "modules": {
+      "vllm.v1.worker.gpu.kv_connector": {
+        "path": "<venv-base>/lib/python3.14/site-packages/vllm/v1/worker/gpu/kv_connector.py",
+        "sha16": "2278dfc9a5e46ed2"
+      },
+      "vllm.distributed.kv_transfer.kv_connector.v1.base": {
+        "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+        "sha16": "00f0c49f9ce35b76"
+      },
+      "vllm.distributed.kv_transfer.kv_connector.v1.offloading.common": {
+        "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
+        "sha16": "b54e3eeb4f812d8a"
+      },
+      "vllm.distributed.kv_transfer.kv_connector.v1.offloading.worker": {
+        "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
+        "sha16": "51a1b5ab577ce7d1"
+      },
+      "vllm.distributed.kv_transfer.kv_connector.v1.offloading_connector": {
+        "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+        "sha16": "4e9262885d669dda"
+      },
+      "vllm.distributed.kv_transfer.kv_connector.v1.multi_connector": {
+        "path": "<venv-base>/lib/python3.14/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+        "sha16": "bdbfd853e7264d2d"
+      }
+    }
+  },
+  "torch_version": "2.14.0+cu132",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "info_labels": {
+    "vllm:kv_offload_config_info": [
+      {
+        "cpu_blocks_per_chunk": "4",
+        "cpu_kv_cache_size_bytes": "5368709120",
+        "cpu_kv_cache_size_tokens": "40960",
+        "cpu_num_chunks": "640",
+        "engine": "0",
+        "model_name": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+      }
+    ],
+    "vllm:cache_config_info": [
+      {
+        "_block_size_resolved": "True",
+        "_extensible_kv_cache_resolved": "True",
+        "block_size": "16",
+        "cache_dtype": "auto",
+        "cache_hit_alignment_tokens": "None",
+        "effective_attention_block_size": "16",
+        "enable_extensible_kv_cache": "False",
+        "enable_mamba_shared_prefix_checkpoint": "False",
+        "enable_prefix_caching": "True",
+        "engine": "0",
+        "gpu_memory_utilization": "0.85",
+        "hash_block_size": "None",
+        "is_attention_free": "False",
+        "kv_cache_dtype_per_layer": "{}",
+        "kv_cache_dtype_skip_layers": "[]",
+        "kv_cache_host_pinned": "False",
+        "kv_cache_layout": "None",
+        "kv_cache_max_concurrency": "1.4285714285714286",
+        "kv_cache_memory_bytes": "None",
+        "kv_cache_size_tokens": "10240",
+        "kv_offloading_backend": "native",
+        "kv_offloading_size": "None",
+        "kv_sharing_fast_prefill": "False",
+        "mamba_block_size": "None",
+        "mamba_cache_dtype": "auto",
+        "mamba_page_size_padded": "None",
+        "mamba_ssm_cache_dtype": "auto",
+        "num_cpu_blocks": "None",
+        "num_gpu_blocks": "640",
+        "num_gpu_blocks_override": "640",
+        "prefix_cache_retention_interval": "0",
+        "prefix_caching_hash_algo": "sha256",
+        "prefix_match_unit": "None",
+        "replayssm_buffer_len": "16",
+        "resolved_kv_cache_dtype_per_layer": "{}",
+        "skip_page_size_padded": "None",
+        "sliding_window": "None",
+        "sliding_window_cache_dtype": "None",
+        "swa_bounded_replay": "True",
+        "use_kda_recoverssm": "False",
+        "use_replayssm": "False",
+        "user_specified_block_size": "True"
+      }
+    ]
+  },
+  "bench_start_mono_ns": 3763408249248420,
+  "bench_end_mono_ns": 3763432759874872,
+  "init_s": 39.14,
+  "wall_s": 24.511,
+  "num_reqs": 48,
+  "total_prompt_tokens": 89088,
+  "total_output_tokens": 5400,
+  "output_tok_per_s": 220.31,
+  "preemptions_total": 2,
+  "victim_count": 2,
+  "double_preempt_victims": 0,
+  "initial_prompt_joint_hit_pct": 73.56,
+  "d2h_gib": 2.875,
+  "h2d_gib": 3.824,
+  "ttft_ms": {
+    "count": 48,
+    "mean": 610.143,
+    "p50": 217.994,
+    "p95": 2202.09,
+    "p99": 2563.304,
+    "max": 2629.84
+  },
+  "single_tok_itl_ms": {
+    "count": 5282,
+    "mean": 18.089,
+    "p50": 16.228,
+    "p95": 23.902,
+    "p99": 59.817,
+    "max": 512.406
+  },
+  "max_token_gap_ms": {
+    "count": 48,
+    "mean": 111.593,
+    "p50": 91.464,
+    "p95": 392.58,
+    "p99": 512.406,
+    "max": 512.406
+  },
+  "prom_delta": {
+    "vllm:external_prefix_cache_hits": 31184.0,
+    "vllm:external_prefix_cache_queries": 54736.0,
+    "vllm:kv_offload_load_bytes": 4106223616.0,
+    "vllm:kv_offload_load_time": 0.224713,
+    "vllm:kv_offload_store_bytes": 3087007744.0,
+    "vllm:kv_offload_store_time": 0.198054,
+    "vllm:num_preemptions": 2.0,
+    "vllm:prefix_cache_hits": 34352.0,
+    "vllm:prefix_cache_queries": 89088.0,
+    "vllm:request_success": 48.0
+  }
+}

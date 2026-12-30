@@ -3,9 +3,10 @@
 ## Environment & Versions
 
 - **GPU**: 1x NVIDIA A100-SXM4-80GB (PCIe 4.0 x16, ~26 GB/s D2H)
-- **Software**: Python 3.14.10, `torch 2.14.0+cu132`, `vllm 0.36.0rc1.dev1017+g2b464631e`
-  - **Combined-trigger runs** (`dual_d` and patched `prompt_only`/`preempt_only`/`eager_all`): pre-rebase implementations overlaid on the `2b464631ec` wheel prior to rebasing onto `d4061b40fc` and renaming `source_ready` to `submit_before_forward`. Each result JSON records its exact provenance (`offload_scheduler_sha16` / `offload_worker_sha16` when captured): pilot/32B runs used pre-rebase scheduler `1efa32b4d2e99d8f` (worker `5be0555d5bfb7706`); later instrumented sync and `w4` control runs used pre-rebase scheduler `1afe148cc34ea0b7` (worker `5be0555d5bfb7706`, adding the SWA decode stale-block update). To reproduce on current `main`, install vLLM from the PR branch directly.
-  - **Unmodified baseline runs** (`phase2_diag_base_w1_lru_sync.json`, `phase2_base_w4_lru_async.json`): unmodified `2b464631ec` wheel.
+- **Software**: Python 3.14.10, `torch 2.14.0+cu132`, `vllm 0.36.0rc1.dev1017+g2b464631e` (initial matrix) and `vllm 0.36.0rc1.dev1152+g4fe34243e` (follow-up `w4` ABBA+BAAB control and `w1` sync replay)
+  - **Combined-trigger runs** (`dual_d` and patched `prompt_only`/`preempt_only`/`eager_all`): initial runs used pre-rebase implementations overlaid on the `2b464631ec` wheel prior to rebasing onto `d4061b40fc` and renaming `source_ready` to `submit_before_forward`. Each result JSON records its exact provenance (`offload_scheduler_sha16` / `offload_worker_sha16` when captured): pilot/32B runs used pre-rebase scheduler `1efa32b4d2e99d8f` (worker `5be0555d5bfb7706`); later instrumented sync and `w4` control runs used pre-rebase scheduler `1afe148cc34ea0b7` (worker `5be0555d5bfb7706`, adding the SWA decode stale-block update).
+  - **Follow-up runs on `4fe34243e1`** (`followup_4fe34243e1_w4_pr1_abbabaab_nohook.json` and `followup_4fe34243e1_w1_lru_sync.json`): ran in isolated virtual environments on the `4fe34243e1` nightly wheel (unmodified baseline vs rebased PR 1 production changes, prior to the `#77818` rebase). Note: in `followup_4fe34243e1_w1_lru_sync.json`, `provenance.offload_scheduler_sha16` reports `"MISSING"` because `run_stage2_gpu.py` checks the pre-`#77539` single-file scheduler path (`offloading/scheduler.py`). To reproduce on current `main`, install vLLM from the PR branch directly.
+  - **Unmodified baseline runs** (`phase2_diag_base_w1_lru_sync.json`, `phase2_base_w4_lru_async.json`, and `BASE` slots in `followup_4fe34243e1_w4_pr1_abbabaab_nohook_runs/`): unmodified `2b464631ec` or `4fe34243e1` wheel.
 - **Models**: `Qwen/Qwen3-32B` (natural GPU KV capacity, no block override) and `deepseek-ai/DeepSeek-R1-Distill-Llama-8B`
 
 ## Contents
@@ -20,7 +21,7 @@
   - `syfi_heavy.jsonl`: 8B long-decode replay workload derived from SyFi with synthetic token IDs in `[1000, 30000]` and anonymized `session_NNN` IDs.
   - `w1.jsonl`, `w4.jsonl`: Synthetic 8B replay workloads with token IDs in `[1000, 30000]` and synthetic session IDs (`w1_s*`, `w4_s*`).
   - *Note on `provenance.trace_sha256`*: In the two SyFi-derived result JSONs, `provenance.trace_sha256` records the pre-anonymization trace digest; excluding `session_id`, the anonymized JSONL token sequences and arrival timings are byte-identical to the traces used during the runs.
-- `results/`: Sanitized raw JSON outputs for all 9 benchmark runs plus all 4 per-episode diagnostic traces (`diag_*_r0.json`).
+- `results/`: Sanitized raw JSON outputs for all 9 initial benchmark runs, 4 initial per-episode diagnostic traces (`diag_*_r0.json`), plus the 2 follow-up runs on `4fe34243e1` (`followup_4fe34243e1_w4_pr1_abbabaab_nohook.json` + 8 per-slot uninstrumented run JSONs, and `followup_4fe34243e1_w1_lru_sync.json` + 2 diagnostic JSONs).
 
 ## Reproduction Commands
 
