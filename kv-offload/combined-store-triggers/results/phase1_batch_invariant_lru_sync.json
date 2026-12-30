@@ -1,0 +1,495 @@
+{
+  "vllm_batch_invariant": "1",
+  "cache_policy": "lru",
+  "async_scheduling": false,
+  "verdict": {
+    "gpu_self_exact": true,
+    "dual_d_exact_vs_gpu1": true,
+    "dual_d_preemptions": 3.0,
+    "dual_d_h2d_bytes": 125829120.0,
+    "dual_d_decode_h2d_tokens": 192,
+    "dual_d_decode_h2d_episodes": 2,
+    "corr_6_preempted_in_dual_d": 0,
+    "coverage_sufficient": true
+  },
+  "prom": {
+    "gpu1": {
+      "vllm:external_prefix_cache_hits": 0.0,
+      "vllm:external_prefix_cache_queries": 0.0,
+      "vllm:num_preemptions": 3.0,
+      "vllm:prefix_cache_hits": 1792.0,
+      "vllm:prefix_cache_queries": 4544.0
+    },
+    "gpu2": {
+      "vllm:external_prefix_cache_hits": 0.0,
+      "vllm:external_prefix_cache_queries": 0.0,
+      "vllm:num_preemptions": 3.0,
+      "vllm:prefix_cache_hits": 1792.0,
+      "vllm:prefix_cache_queries": 4544.0
+    },
+    "prompt_only": {
+      "vllm:external_prefix_cache_hits": 0.0,
+      "vllm:external_prefix_cache_queries": 2752.0,
+      "vllm:kv_offload_load_bytes": 102760448.0,
+      "vllm:kv_offload_store_bytes": 360710144.0,
+      "vllm:num_preemptions": 3.0,
+      "vllm:prefix_cache_hits": 1792.0,
+      "vllm:prefix_cache_queries": 4544.0
+    },
+    "dual_d": {
+      "vllm:external_prefix_cache_hits": 0.0,
+      "vllm:external_prefix_cache_queries": 2752.0,
+      "vllm:kv_offload_load_bytes": 125829120.0,
+      "vllm:kv_offload_store_bytes": 385875968.0,
+      "vllm:num_preemptions": 3.0,
+      "vllm:prefix_cache_hits": 1792.0,
+      "vllm:prefix_cache_queries": 4544.0
+    },
+    "preempt_only": {
+      "vllm:external_prefix_cache_hits": 0.0,
+      "vllm:external_prefix_cache_queries": 2752.0,
+      "vllm:kv_offload_load_bytes": 211812352.0,
+      "vllm:kv_offload_store_bytes": 243269632.0,
+      "vllm:num_preemptions": 5.0,
+      "vllm:prefix_cache_hits": 1792.0,
+      "vllm:prefix_cache_queries": 4544.0
+    }
+  },
+  "decode_h2d_coverage": {
+    "gpu1": {
+      "decode_h2d_tokens": 0,
+      "decode_h2d_episodes": 0,
+      "episodes": [
+        {
+          "req_id": "corr_6-aa8eb892",
+          "C_before": 526,
+          "H_resume": 256,
+          "load_ext_tokens": 0,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_5-a6047cf5",
+          "C_before": 688,
+          "H_resume": 256,
+          "load_ext_tokens": 0,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_4-87e4bc31",
+          "C_before": 719,
+          "H_resume": 432,
+          "load_ext_tokens": 0,
+          "load_decode_tokens": 0
+        }
+      ]
+    },
+    "gpu2": {
+      "decode_h2d_tokens": 0,
+      "decode_h2d_episodes": 0,
+      "episodes": [
+        {
+          "req_id": "corr_5-a7937c1d",
+          "C_before": 642,
+          "H_resume": 256,
+          "load_ext_tokens": 0,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_4-ab430ff9",
+          "C_before": 643,
+          "H_resume": 256,
+          "load_ext_tokens": 0,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_2-9c580cd3",
+          "C_before": 788,
+          "H_resume": 560,
+          "load_ext_tokens": 0,
+          "load_decode_tokens": 0
+        }
+      ]
+    },
+    "prompt_only": {
+      "decode_h2d_tokens": 0,
+      "decode_h2d_episodes": 0,
+      "episodes": [
+        {
+          "req_id": "corr_6-940f53cc",
+          "C_before": 526,
+          "H_resume": 512,
+          "load_ext_tokens": 256,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_5-9e771f2b",
+          "C_before": 688,
+          "H_resume": 640,
+          "load_ext_tokens": 384,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_4-bb54d817",
+          "C_before": 719,
+          "H_resume": 576,
+          "load_ext_tokens": 144,
+          "load_decode_tokens": 0
+        }
+      ]
+    },
+    "dual_d": {
+      "decode_h2d_tokens": 192,
+      "decode_h2d_episodes": 2,
+      "episodes": [
+        {
+          "req_id": "corr_5-9b56c000",
+          "C_before": 640,
+          "H_resume": 640,
+          "load_ext_tokens": 384,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_4-9b1fdec1",
+          "C_before": 641,
+          "H_resume": 640,
+          "load_ext_tokens": 384,
+          "load_decode_tokens": 64
+        },
+        {
+          "req_id": "corr_2-b4566dc4",
+          "C_before": 786,
+          "H_resume": 768,
+          "load_ext_tokens": 192,
+          "load_decode_tokens": 128
+        }
+      ]
+    },
+    "preempt_only": {
+      "decode_h2d_tokens": 192,
+      "decode_h2d_episodes": 2,
+      "episodes": [
+        {
+          "req_id": "corr_5-a7f6b44b",
+          "C_before": 642,
+          "H_resume": 640,
+          "load_ext_tokens": 384,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_7-bf46c5f4",
+          "C_before": 587,
+          "H_resume": 576,
+          "load_ext_tokens": 320,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_4-bdef8cd6",
+          "C_before": 643,
+          "H_resume": 640,
+          "load_ext_tokens": 384,
+          "load_decode_tokens": 64
+        },
+        {
+          "req_id": "corr_7-bf46c5f4",
+          "C_before": 596,
+          "H_resume": 576,
+          "load_ext_tokens": 320,
+          "load_decode_tokens": 0
+        },
+        {
+          "req_id": "corr_2-a88e707c",
+          "C_before": 788,
+          "H_resume": 768,
+          "load_ext_tokens": 208,
+          "load_decode_tokens": 128
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "gpu2_vs_gpu1": {
+      "exact_reqs": 8,
+      "total_reqs": 8,
+      "token_match_pct": 100.0,
+      "per_req": {
+        "corr_0": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_1": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_2": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_3": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_4": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_5": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_6": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_7": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        }
+      }
+    },
+    "prompt_only_vs_gpu1": {
+      "exact_reqs": 8,
+      "total_reqs": 8,
+      "token_match_pct": 100.0,
+      "per_req": {
+        "corr_0": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_1": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_2": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_3": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_4": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_5": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_6": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_7": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        }
+      }
+    },
+    "dual_d_vs_gpu1": {
+      "exact_reqs": 8,
+      "total_reqs": 8,
+      "token_match_pct": 100.0,
+      "per_req": {
+        "corr_0": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_1": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_2": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_3": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_4": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_5": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_6": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_7": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        }
+      }
+    },
+    "preempt_only_vs_gpu1": {
+      "exact_reqs": 8,
+      "total_reqs": 8,
+      "token_match_pct": 100.0,
+      "per_req": {
+        "corr_0": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_1": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_2": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_3": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_4": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_5": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 1,
+          "first_div": null
+        },
+        "corr_6": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 1,
+          "cand_preemptions": 0,
+          "first_div": null
+        },
+        "corr_7": {
+          "exact": true,
+          "matched_toks": 224,
+          "total_toks": 224,
+          "ref_preemptions": 0,
+          "cand_preemptions": 2,
+          "first_div": null
+        }
+      }
+    }
+  }
+}
