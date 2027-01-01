@@ -1,0 +1,382 @@
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py
+index a194ca287f..d261f7d2e8 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py
+@@ -67,6 +67,9 @@ class TransferJob:
+     dst_spec: LoadStoreSpec
+     # Load only: completed before this step's forward pass.
+     sync: bool = False
++    # Store only. Submit before this step's forward instead of deferring
++    # to the next step. Flushed stores are handled separately.
++    submit_before_forward: bool = False
+ 
+ 
+ @dataclass(slots=True)
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
+index a569cc0214..d77e266d3e 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py
+@@ -294,6 +294,13 @@ class _StoreJobSink:
+     def write_candidate_block_ids(self) -> AbstractSet[int]:
+         return self._scheduler._current_batch_write_candidate_block_ids
+ 
++    def has_in_flight_load(self, req_id: ReqId) -> bool:
++        req_status = self._scheduler._req_status[req_id]
++        return any(
++            not self._scheduler._job_statuses[jid].is_store
++            for jid in req_status.transfer_jobs
++        )
++
+     def record_allocation_failure(self) -> None:
+         self._scheduler._connector_stats.increase_counter(
+             _ConnectorMetricName.ALLOCATION_FAILURE
+@@ -322,7 +329,10 @@ class _StoreJobSink:
+             deferred_fence_block_ids=deferred_fence_block_ids,
+         )
+         self.jobs[job_id] = TransferJob(
+-            req_id=req_id, src_spec=src_spec, dst_spec=dst_spec
++            req_id=req_id,
++            src_spec=src_spec,
++            dst_spec=dst_spec,
++            submit_before_forward=(self._trigger is StoreTrigger.ON_PREEMPTION),
+         )
+ 
+ 
+@@ -2500,11 +2510,13 @@ class OffloadingConnectorScheduler(OffloadingParent):
+         )
+         job_id = self._generate_job_id()
+         req_status = self._req_status[req_id]
+-        # a store can only be issued when no load is pending.
++        # A store can only be issued when no async load is pending;
++        # sync loads and concurrent stores may coexist.
+         if req_status.transfer_jobs:
+-            any_jid = next(iter(req_status.transfer_jobs))
+-            any_job = self._job_statuses[any_jid]
+-            assert any_job.is_store or any_job.is_sync_load
++            assert all(
++                self._job_statuses[jid].is_store or self._job_statuses[jid].is_sync_load
++                for jid in req_status.transfer_jobs
++            )
+         req_status.transfer_jobs.add(job_id)
+ 
+         # Watch blocks that may be evicted or reused before request finish.
+@@ -2602,9 +2614,10 @@ class OffloadingConnectorScheduler(OffloadingParent):
+             )
+             if not jobs_to_flush:
+                 continue
+-            any_jid = next(iter(jobs_to_flush))
+-            any_job = self._job_statuses[any_jid]
+-            assert any_job.is_store or any_job.is_sync_load
++            assert all(
++                self._job_statuses[jid].is_store or self._job_statuses[jid].is_sync_load
++                for jid in jobs_to_flush
++            )
+             self._current_batch_jobs_to_flush.update(jobs_to_flush)
+ 
+         # Fence stores whose source blocks may be written in this step.
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/state.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/state.py
+index b902f16d57..7d2464744b 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/state.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/state.py
+@@ -244,6 +244,11 @@ class SchedulerOffloadConfig(NamedTuple):
+             config.requires_cow_source for config in kv_group_configs
+         )
+         store_triggers = spec.store_triggers
++        if len(store_triggers) > 1 and has_partial_recurrent_group:
++            raise ValueError(
++                "Combining multiple store_triggers with Mamba prefix caching "
++                "is not yet supported."
++            )
+         if (
+             StoreTrigger.ON_PREEMPTION in store_triggers
+             and has_partial_recurrent_group
+@@ -507,8 +512,8 @@ class RequestOffloadState:
+     # 0 when lookup missed (e.g. when this connector cannot read the
+     # producer's tier) or Core refused the hit.
+     num_offload_hit_tokens: int = 0
+-    # In-flight job IDs. Per the connector's invariant, at any given time
+-    # this contains either a single load job, or one or more store jobs.
++    # In-flight job IDs. An async load never coexists with other jobs, while
++    # sync loads and concurrent stores may coexist.
+     transfer_jobs: set[int] = field(default_factory=set)
+     # (group_idx, block_id, boundary) sources captured by request_finished,
+     # same shape as SchedulerOutput.boundary_state_offloads.
+@@ -656,16 +661,24 @@ class RequestOffloadState:
+ 
+     @property
+     def offload_token_limit(self) -> int | None:
+-        """Tokens at or past this position are never offloaded."""
++        """Tokens at or past this position are never offloaded by any trigger."""
+         max_offload = self.max_offload_tokens
+-        if not self.config.offload_prompt_only:
++        config = self.config
++        if (
++            not config.offload_prompt_only
++            or StoreTrigger.ON_PREEMPTION in config.store_triggers
++        ):
+             return max_offload
+         prompt_tokens = self.req.num_prompt_tokens
+         if max_offload is None or prompt_tokens < max_offload:
+             return prompt_tokens
+         return max_offload
+ 
+-    def num_offloadable_tokens(self, num_computed_tokens: int) -> int:
++    def num_offloadable_tokens(
++        self,
++        num_computed_tokens: int,
++        trigger: StoreTrigger = StoreTrigger.ON_COMPUTE,
++    ) -> int:
+         # Only hashed tokens can be keyed; lookahead hashes lag the tokens.
+         req = self.req
+         config = self.config
+@@ -676,7 +689,7 @@ class RequestOffloadState:
+         hashed_tokens = len(req.block_hashes) * config.tokens_per_hash
+         if hashed_tokens < num:
+             num = hashed_tokens
+-        if config.offload_prompt_only:
++        if config.offload_prompt_only and trigger is StoreTrigger.ON_COMPUTE:
+             prompt_tokens = req.num_prompt_tokens
+             if prompt_tokens < num:
+                 num = prompt_tokens
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/base.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/base.py
+index d0361214e6..7f4dfddcb3 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/base.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/base.py
+@@ -75,6 +75,10 @@ class StoreJobSink(Protocol):
+         """GPU block IDs that this step may overwrite."""
+         ...
+ 
++    def has_in_flight_load(self, req_id: ReqId) -> bool:
++        """Whether the request currently has any in-flight load transfer job."""
++        ...
++
+     def record_allocation_failure(self) -> None:
+         """Count a store attempt whose keys are not offered again."""
+         ...
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_preemption.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_preemption.py
+index 500f53f8a9..9aa1fbe58e 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_preemption.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_preemption.py
+@@ -88,12 +88,10 @@ class OnPreemptionStoreHandler(StoreTriggerHandler):
+             req_status = req_states.get(req_id)
+             if req_status is None:
+                 continue
+-            if req_status.transfer_jobs:
++            if req_status.transfer_jobs and sink.has_in_flight_load(req_id):
+                 logger.debug(
+-                    "Request %s: skipping preemption spill while %d "
+-                    "transfer job(s) are in flight",
++                    "Request %s: skipping preemption spill during in-flight load",
+                     req_id,
+-                    len(req_status.transfer_jobs),
+                 )
+                 continue
+             # Bound to the committed KV horizon so rejected speculative drafts
+@@ -124,7 +122,9 @@ class OnPreemptionStoreHandler(StoreTriggerHandler):
+         sink: StoreJobSink,
+     ) -> None:
+         req_id = req_status.req.request_id
+-        num_offloadable = req_status.num_offloadable_tokens(computed_tokens)
++        num_offloadable = req_status.num_offloadable_tokens(
++            computed_tokens, self.trigger
++        )
+         if self._config.supports_handoff:
+             # Attention KV is reusable only up to a recurrent state, so spill
+             # up to the latest one that Core still caches.
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py
+index 7438b236ac..0e268c038f 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py
+@@ -13,6 +13,7 @@ from vllm.distributed.kv_transfer.kv_connector.v1.offloading.common import (
+     OffloadingConnectorMetadata,
+     OffloadingWorkerMetadata,
+     ReqId,
++    TransferJob,
+ )
+ from vllm.distributed.kv_transfer.kv_connector.v1.offloading.config import (
+     get_offloading_group_ids,
+@@ -34,7 +35,6 @@ from vllm.v1.kv_offload.base import (
+     LoadStoreSpec,
+     OffloadingSpec,
+     OffloadingWorker,
+-    StoreTrigger,
+ )
+ from vllm.v1.kv_offload.pointer_utils import resolve_device_pointers
+ 
+@@ -299,14 +299,16 @@ class OffloadingConnectorWorker:
+             assert isinstance(entry.src_spec, GPULoadStoreSpec)
+             flushed.append(_StoreJob(job_id, entry.src_spec, entry.dst_spec))
+ 
+-        if (
+-            kv_connector_metadata.store_jobs
+-            and StoreTrigger.ON_PREEMPTION in self.spec.store_triggers
++        store_jobs = kv_connector_metadata.store_jobs
++        if store_jobs and any(
++            entry.submit_before_forward for entry in store_jobs.values()
+         ):
+-            # Remaining preemption stores already have computed KV; queue them
+-            # so the drain below submits them after any compute waits.
+-            self.prepare_store_kv(kv_connector_metadata)
+-            kv_connector_metadata.store_jobs.clear()
++            for job_id in [
++                jid for jid, entry in store_jobs.items() if entry.submit_before_forward
++            ]:
++                # Queue pre-forward stores to submit after compute waits;
++                # remaining stores stay in store_jobs for prepare_store_kv().
++                self._queue_store_or_ack(job_id, store_jobs.pop(job_id))
+ 
+         deferred, self._unsubmitted_store_jobs = self._unsubmitted_store_jobs, []
+         if jobs_to_flush:
+@@ -367,20 +369,21 @@ class OffloadingConnectorWorker:
+         if sync_job_ids:
+             self.worker.wait(sync_job_ids)
+ 
++    def _queue_store_or_ack(self, job_id: int, entry: TransferJob) -> None:
++        if not self._is_store_writer:
++            # Gate before queueing: no _unsubmitted_store_jobs entry.
++            self._connector_worker_meta.mark_completed(job_id)
++            return
++        assert isinstance(entry.src_spec, GPULoadStoreSpec)
++        self._unsubmitted_store_jobs.append(
++            _StoreJob(job_id, entry.src_spec, entry.dst_spec)
++        )
++
+     def prepare_store_kv(self, metadata: OffloadingConnectorMetadata):
+         for job_id, entry in metadata.store_jobs.items():
+-            if not self._is_store_writer:
+-                # Gate before queueing: no _unsubmitted_store_jobs entry.
+-                self._connector_worker_meta.mark_completed(job_id)
+-                continue
+-            # NOTE(orozery): ON_COMPUTE stores are deferred to the beginning of
+-            # the next engine step so offloading starts AFTER transfers related
+-            # to token sampling; ON_PREEMPTION stores queued from
+-            # handle_preemptions() drain in the same step after compute waits.
+-            assert isinstance(entry.src_spec, GPULoadStoreSpec)
+-            self._unsubmitted_store_jobs.append(
+-                _StoreJob(job_id, entry.src_spec, entry.dst_spec)
+-            )
++            # NOTE(orozery): Defer post-forward stores to the next step so
++            # offloading starts after transfers related to token sampling.
++            self._queue_store_or_ack(job_id, entry)
+ 
+     def get_finished(self, finished_req_ids: set[str]) -> tuple[set[str], set[str]]:
+         """Returns:
+diff --git a/vllm/v1/kv_offload/base.py b/vllm/v1/kv_offload/base.py
+index 0c4e06fad8..e8c9344a6c 100644
+--- a/vllm/v1/kv_offload/base.py
++++ b/vllm/v1/kv_offload/base.py
+@@ -26,6 +26,7 @@ from vllm.v1.kv_offload.config import (
+     OffloadAccessMode,
+     OffloadingConfig,
+     get_bool_option,
++    parse_enum_option_tuple,
+ )
+ from vllm.v1.kv_offload.stats import OffloadingStats
+ from vllm.v1.metrics.cache_hit_source import CacheHitSource
+@@ -1016,37 +1017,29 @@ class OffloadingSpec(ABC):
+             ),
+         )
+ 
+-        # When to initiate KV offload stores (e.g. "on_compute", "on_preemption").
+-        raw_trigger = self.extra_config.get(
+-            "store_trigger", StoreTrigger.ON_COMPUTE.value
++        # When to initiate KV offload stores (e.g. "on_compute",
++        # "on_preemption", or a distinct list combining allowed triggers).
++        # Canonicalized to STORE_TRIGGERS_ALLOWED order.
++        self.store_triggers: tuple[StoreTrigger, ...] = parse_enum_option_tuple(
++            "store_trigger",
++            self.extra_config.get("store_trigger", StoreTrigger.ON_COMPUTE.value),
++            self.STORE_TRIGGERS_ALLOWED,
++            type(self).__name__,
+         )
+-        try:
+-            store_trigger = StoreTrigger(raw_trigger)
+-        except ValueError:
+-            store_trigger = None
+-        if store_trigger is None or store_trigger not in self.STORE_TRIGGERS_ALLOWED:
+-            valid = ", ".join(repr(t.value) for t in self.STORE_TRIGGERS_ALLOWED)
+-            raise ValueError(
+-                f"Invalid store_trigger {raw_trigger!r} for {type(self).__name__}; "
+-                f"expected one of {valid}"
+-            )
+-        self.store_triggers: tuple[StoreTrigger, ...] = (store_trigger,)
+         if (
+-            StoreTrigger.ON_PREEMPTION in self.store_triggers
++            StoreTrigger.ON_COMPUTE not in self.store_triggers
+             and "offload_prompt_only" in self.extra_config
+         ):
+             raise ValueError(
+-                "offload_prompt_only cannot be set when store_trigger='on_preemption'"
++                "offload_prompt_only cannot be set when store_trigger does "
++                "not include 'on_compute'"
+             )
+ 
+-        # When True, only prompt (prefill) blocks are offloaded; decode-phase
+-        # blocks (KV generated after the prompt) are skipped. Useful when prior
+-        # turns' generated tokens are dropped before the next turn (e.g.
+-        # reasoning models that strip thinking). Does not apply to
+-        # on_preemption, which always spills both prompt and decode KV.
++        # Limit ON_COMPUTE stores to prompt KV. ON_PREEMPTION can also
++        # spill committed decode KV.
+         self.offload_prompt_only: bool = (
+             False
+-            if StoreTrigger.ON_PREEMPTION in self.store_triggers
++            if StoreTrigger.ON_COMPUTE not in self.store_triggers
+             else get_bool_option(self.extra_config, "offload_prompt_only", True)
+         )
+ 
+diff --git a/vllm/v1/kv_offload/config.py b/vllm/v1/kv_offload/config.py
+index d7878ef05f..ab8c45ae75 100644
+--- a/vllm/v1/kv_offload/config.py
++++ b/vllm/v1/kv_offload/config.py
+@@ -4,10 +4,12 @@
+ 
+ from __future__ import annotations
+ 
+-from collections.abc import Mapping
++from collections.abc import Mapping, Sequence
+ from dataclasses import dataclass
+ from enum import Enum
+-from typing import Any
++from typing import Any, TypeVar
++
++_EnumT = TypeVar("_EnumT", bound=Enum)
+ 
+ 
+ def check_bool_option(key: str, value: Any) -> bool:
+@@ -30,6 +32,35 @@ def get_int_option(extra_config: Mapping[str, Any], key: str, default: int) -> i
+         raise ValueError(f"{key} must be an integer, got {value!r}") from None
+ 
+ 
++def parse_enum_option_tuple(
++    key: str,
++    raw_value: Any,
++    allowed: Sequence[_EnumT],
++    owner: str,
++) -> tuple[_EnumT, ...]:
++    """Parse a single option value or distinct sequence of values from `allowed`,
++    returning them in the canonical order of `allowed`."""
++    assert allowed
++    enum_cls = type(allowed[0])
++    items: Sequence[Any] = (
++        raw_value if isinstance(raw_value, (list, tuple)) else (raw_value,)
++    )
++    if items and all(isinstance(item, (str, enum_cls)) for item in items):
++        try:
++            members = {enum_cls(item) for item in items}
++        except ValueError:
++            pass
++        else:
++            if len(members) == len(items) and members.issubset(allowed):
++                return tuple(m for m in allowed if m in members)
++
++    valid = ", ".join(repr(m.value) for m in allowed)
++    raise ValueError(
++        f"Invalid {key} {raw_value!r} for {owner}; "
++        f"expected one or a distinct list of {valid}"
++    )
++
++
+ class OffloadAccessMode(Enum):
+     """Direction(s) in which an offloading connector may transfer data.
+ 

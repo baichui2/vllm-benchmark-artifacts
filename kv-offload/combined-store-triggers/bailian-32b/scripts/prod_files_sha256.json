@@ -1,0 +1,48 @@
+{
+  "pr": 79003,
+  "base_commit": "52d2113ba464b1ad973aeac92d141e17e65ba8cb",
+  "head_commit": "4e0c0865c3b04d1f110fc8c373650dfa54a3856f",
+  "prod_patch_sha256": "96dc39e836e5ccf45e6c1cae96aa3a93fb65e1df4e046549a5d0f684b552fa2b",
+  "files": {
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py": {
+      "base_sha256": "b54e3eeb4f812d8acbe0f1f9cabfff9b2dafded081d002becff8d6c57e58945e",
+      "patched_sha256": "a4f4d47ca91ba3906da6bea068f43caff86c738ca007c6f79dd65e454a44bf00",
+      "patched_size": 5543
+    },
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py": {
+      "base_sha256": "37fcc197904bef4251080fdb5cb3d963c29b750ec841cdc779327ea3f534837e",
+      "patched_sha256": "4294394309bcbb7756ba1f45731a7eb942ca7e36f6299fddb4ac17721c77b4d3",
+      "patched_size": 136305
+    },
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/state.py": {
+      "base_sha256": "35f38a2db969fef193a32cb75901438393114a8d423913026765ed5189ee8746",
+      "patched_sha256": "ceb735ae3665d7b8daf5e7a20841bcf5bf38d276447305e32f72af9ec72a004c",
+      "patched_size": 31413
+    },
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/base.py": {
+      "base_sha256": "9af7853610ef71ec275cca5df56597686ee81ef879f9bffcb76d8e7d03fdc22b",
+      "patched_sha256": "761db8567f3ed2556eea53acc69a3bd10d20e2af1f8fc68a04a3251f6f3d6d3b",
+      "patched_size": 6944
+    },
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_preemption.py": {
+      "base_sha256": "08b087f62add7f494c307862db085706c2988e453127b301ffb33e35455e3c31",
+      "patched_sha256": "7acb6e3dedcf6c72ff38279831ce62701c0144600d69a44dc270b42c8edf29ca",
+      "patched_size": 7476
+    },
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py": {
+      "base_sha256": "51a1b5ab577ce7d1000580af88592950e6df8bad241ea1b4493d0235b3002134",
+      "patched_sha256": "bf0b774ad37886097ec44ca128a1b917e9e9433a550a0fecceb9a725f5d8556f",
+      "patched_size": 20781
+    },
+    "vllm/v1/kv_offload/base.py": {
+      "base_sha256": "7ff5ebcd54a8d813de75d557b371006d8d217132e1df9e99746241eff54f29eb",
+      "patched_sha256": "847a1c102a6c7207afc2020912ea810d41531de7bdf739cfd2f86af50f4f03b7",
+      "patched_size": 39903
+    },
+    "vllm/v1/kv_offload/config.py": {
+      "base_sha256": "3b543d6300c9965e8748048142bab18d2f8b1fcbe8bfc56ddce48d72d6813e6b",
+      "patched_sha256": "df0faf2b5d784fb4a0c3480486e046672298ed13b456bf5e98af07f2fc443dd3",
+      "patched_size": 7848
+    }
+  }
+}

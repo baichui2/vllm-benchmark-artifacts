@@ -1,0 +1,285 @@
+{
+  "suite_version": "h20_bailian_v4",
+  "hw_profile": "h20_96g",
+  "env_fingerprint": "5df58d51c78758e3c11313910f41a8382a2878a6424f6b9e08e0f798259725ce",
+  "env_fingerprint_fields": {
+    "suite_version": "h20_bailian_v4",
+    "python_version": "3.13.15",
+    "torch_version": "2.14.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H100 NVL",
+    "gpu_hw_identity": "0, NVIDIA H100 NVL, 95830 MiB, 610.57.04, 5, 16",
+    "machine_id_anon": "09ae0065d18ae070",
+    "vllm_version": "0.36.0rc1.dev1181+g52d2113ba",
+    "prod_files_digest": "96716228b7d1eec3a08408ba63b13aec6cdc73fa12746ffbe9b87c94f1dc5269",
+    "model_revision": "hf-9216db5781bf21249d130ec9da846c4624c16137",
+    "numactl_prefix": "",
+    "vllm_cache_root": "/workspace/.vllm_cache"
+  },
+  "model": "/workspace/h100_exp/models/Qwen3-32B",
+  "model_revision": "hf-9216db5781bf21249d130ec9da846c4624c16137",
+  "system": {
+    "host_env": {
+      "suite_version": "h20_bailian_v4",
+      "python_version": "3.13.15",
+      "python_recommended_ok": true,
+      "torch_version": "2.14.0+cu130",
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA H100 NVL",
+      "gpu_hw_identity": "0, NVIDIA H100 NVL, 95830 MiB, 610.57.04, 5, 16",
+      "machine_id_anon": "09ae0065d18ae070",
+      "shm": {
+        "total_gib": 125.0,
+        "free_gib": 125.0,
+        "meets_min_gib": true
+      },
+      "ram_total_gib": 503.37,
+      "ram_avail_gib": 396.87,
+      "effective_ram_gib": 341.7,
+      "cgroup_v2": {
+        "memory_max_raw": "366896742400",
+        "memory_max_gib": 341.7,
+        "memory_current_gib": 92.44,
+        "memory_peak_gib": 144.51,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu_max": "6143999 100000",
+        "cpuset_cpus_effective": "0-127",
+        "rlimit_memlock_soft": 8388608,
+        "rlimit_memlock_hard": 8388608
+      },
+      "disk_checked_path": "/workspace/h100_exp/results_h100_nvl",
+      "disk_free_gib": 110.19,
+      "gpu_query": "0, NVIDIA H100 NVL, 95830 MiB, 95312 MiB, 610.57.04, 5, 16",
+      "gpu_numa_node": "1",
+      "competing_gpu_procs": "",
+      "warnings": []
+    },
+    "gpu_name": "NVIDIA H100 NVL",
+    "nvidia_smi": "0, NVIDIA H100 NVL, 95830 MiB, 400.00 W, 1785 MHz, 2619 MHz, 610.57.04, 5, 16",
+    "cpu_model": "Model name:                              INTEL(R) XEON(R) PLATINUM 8562Y+",
+    "vllm_version": "0.36.0rc1.dev1181+g52d2113ba",
+    "vllm_source": "/workspace/h100_exp/venv-py313/lib/python3.13/site-packages/vllm/__init__.py",
+    "pr79003_prod_files_verified": true,
+    "pr79003_prod_files_digest": "96716228b7d1eec3a08408ba63b13aec6cdc73fa12746ffbe9b87c94f1dc5269"
+  },
+  "pcie_16mib": {
+    "chunk_mib": 16,
+    "measurement_note": "Isolated queued-stream CUDA memcpy microbenchmark (not overlapped with live inference kernels)",
+    "single_16mib_d2h": {
+      "median_ms": 0.3011,
+      "p95_ms": 0.3353,
+      "median_eff_gbps": 55.72
+    },
+    "single_16mib_h2d": {
+      "median_ms": 0.3098,
+      "p95_ms": 0.3103,
+      "median_eff_gbps": 54.15
+    },
+    "burst_curves": {
+      "4_chunks": {
+        "n_chunks": 4,
+        "burst_mib": 64,
+        "uni_d2h": {
+          "median_gbps": 55.88,
+          "p95_gbps": 56.43,
+          "p05_gbps": 54.56
+        },
+        "uni_h2d": {
+          "median_gbps": 54.83,
+          "p95_gbps": 54.87,
+          "p05_gbps": 54.75
+        },
+        "queued_stream_bidir_agg": {
+          "median_gbps": 98.81,
+          "p95_gbps": 99.45,
+          "p05_gbps": 97.73
+        },
+        "queued_stream_bidir_amortized_per_dir_gbps": 49.41,
+        "queued_stream_bidir_ratio_vs_d2h": 0.884
+      },
+      "16_chunks": {
+        "n_chunks": 16,
+        "burst_mib": 256,
+        "uni_d2h": {
+          "median_gbps": 55.9,
+          "p95_gbps": 56.19,
+          "p05_gbps": 54.92
+        },
+        "uni_h2d": {
+          "median_gbps": 55.08,
+          "p95_gbps": 55.09,
+          "p05_gbps": 55.05
+        },
+        "queued_stream_bidir_agg": {
+          "median_gbps": 99.58,
+          "p95_gbps": 99.97,
+          "p05_gbps": 98.67
+        },
+        "queued_stream_bidir_amortized_per_dir_gbps": 49.79,
+        "queued_stream_bidir_ratio_vs_d2h": 0.891
+      },
+      "64_chunks": {
+        "n_chunks": 64,
+        "burst_mib": 1024,
+        "uni_d2h": {
+          "median_gbps": 55.72,
+          "p95_gbps": 56.06,
+          "p05_gbps": 55.36
+        },
+        "uni_h2d": {
+          "median_gbps": 55.11,
+          "p95_gbps": 55.12,
+          "p05_gbps": 55.1
+        },
+        "queued_stream_bidir_agg": {
+          "median_gbps": 99.77,
+          "p95_gbps": 99.96,
+          "p05_gbps": 99.65
+        },
+        "queued_stream_bidir_amortized_per_dir_gbps": 49.88,
+        "queued_stream_bidir_ratio_vs_d2h": 0.895
+      }
+    },
+    "summary_64chunks_uni_d2h_gbps": 55.72,
+    "summary_64chunks_uni_h2d_gbps": 55.11,
+    "summary_64chunks_queued_bidir_agg_gbps": 99.77,
+    "summary_64chunks_queued_bidir_amortized_per_dir_gbps": 49.88
+  },
+  "vllm_engine": {
+    "init_s": 51.76,
+    "hw_profile": "h20_96g",
+    "calibration_mode": "prompt_only_with_offloading_connector",
+    "resolved_config": {
+      "distributed_executor_backend": "mp",
+      "async_scheduling": true,
+      "stream_interval": 1,
+      "block_size": 64,
+      "compilation_mode": "3",
+      "cudagraph_mode": "FULL_AND_PIECEWISE"
+    },
+    "natural_gpu_blocks": 1272,
+    "actual_block_size": 64,
+    "kv_cache_size_tokens": 81408,
+    "natural_kv_gib_est_256k": 19.88,
+    "enable_extensible_kv_cache": true,
+    "cpu_num_chunks": 3072,
+    "cpu_blocks_per_chunk": 1,
+    "cpu_kv_cache_size_bytes": 51539607552,
+    "cpu_kv_cache_size_tokens": 196608,
+    "warmup_h2d_cached_tokens": 9216,
+    "prefill_probes": {
+      "2048": {
+        "ttft_ms": 291.45,
+        "tok_per_s": 7026.8,
+        "cached_tokens": 0
+      },
+      "4096": {
+        "ttft_ms": 609.2,
+        "tok_per_s": 6723.5,
+        "cached_tokens": 0
+      },
+      "8192": {
+        "ttft_ms": 1354.18,
+        "tok_per_s": 6049.4,
+        "cached_tokens": 0
+      }
+    },
+    "decode_probes": {
+      "ctx2048_bs1": {
+        "context_len": 2048,
+        "batch_size": 1,
+        "status": "ran",
+        "common_window_valid": true,
+        "preemptions_delta": 0,
+        "common_window_s": 1.3249,
+        "tokens_in_common_window": 60,
+        "agg_decode_tok_per_s": 45.3,
+        "mean_step_ms": 22.08
+      },
+      "ctx2048_bs8": {
+        "context_len": 2048,
+        "batch_size": 8,
+        "status": "ran",
+        "common_window_valid": true,
+        "preemptions_delta": 0,
+        "common_window_s": 1.3474,
+        "tokens_in_common_window": 449,
+        "agg_decode_tok_per_s": 333.2,
+        "mean_step_ms": 24.01
+      },
+      "ctx2048_bs16": {
+        "context_len": 2048,
+        "batch_size": 16,
+        "status": "ran",
+        "common_window_valid": true,
+        "preemptions_delta": 0,
+        "common_window_s": 1.3833,
+        "tokens_in_common_window": 865,
+        "agg_decode_tok_per_s": 625.3,
+        "mean_step_ms": 25.59
+      },
+      "ctx2048_bs24": {
+        "context_len": 2048,
+        "batch_size": 24,
+        "status": "ran",
+        "common_window_valid": true,
+        "preemptions_delta": 0,
+        "common_window_s": 1.4715,
+        "tokens_in_common_window": 1249,
+        "agg_decode_tok_per_s": 848.8,
+        "mean_step_ms": 28.27
+      },
+      "ctx6144_bs8": {
+        "context_len": 6144,
+        "batch_size": 8,
+        "status": "ran",
+        "common_window_valid": true,
+        "preemptions_delta": 0,
+        "common_window_s": 1.4365,
+        "tokens_in_common_window": 425,
+        "agg_decode_tok_per_s": 295.9,
+        "mean_step_ms": 27.04
+      },
+      "ctx6144_bs12": {
+        "context_len": 6144,
+        "batch_size": 12,
+        "status": "expected_skip_above_kv_budget",
+        "needed_tokens": 76224,
+        "budget_tokens_85pct": 69196,
+        "common_window_valid": null
+      },
+      "ctx6144_bs16": {
+        "context_len": 6144,
+        "batch_size": 16,
+        "status": "expected_skip_above_kv_budget",
+        "needed_tokens": 101632,
+        "budget_tokens_85pct": 69196,
+        "common_window_valid": null
+      }
+    },
+    "mixed_batch_probe": {
+      "status": "ran",
+      "skipped": false,
+      "decode_bs": 16,
+      "decode_ctx_len": 2048,
+      "injected_prefill_len": 2048,
+      "preemptions_delta": 0,
+      "injected_prefill_ttft_ms": 366.02,
+      "quiet_decode_step_median_ms": 25.26,
+      "overlap_decode_step_max_ms": 316.09,
+      "overlap_decode_step_p95_ms": 316.08
+    },
+    "calibration_errors": [],
+    "calibration_status": "OK",
+    "recommended_trace_suite": "bailian_thinking_5win",
+    "recommended_cpu_main_gib": 48,
+    "pinning_warnings": []
+  }
+}

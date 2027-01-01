@@ -1,5 +1,7 @@
 # Reproduction & Benchmark Artifact — `[KV Offload] Allow on_compute and on_preemption together`
 
+> **Update (`Qwen/Qwen3-32B` Bailian thinking-trace suite on H20-96GB & H100 NVL 94GB)**: See [`bailian-32b/README.md`](bailian-32b/README.md) for the follow-up 48 GiB CPU KV multi-window benchmarks, reverse-order repeats, H100 NVL cross-check, and Stage 6 scheduler diagnostics. The sections below archive the earlier A100 80GB (`Qwen3-32B` 30-req and `DeepSeek-R1-Distill-Llama-8B`) runs.
+
 ## Environment & Versions
 
 - **GPU**: 1x NVIDIA A100-SXM4-80GB (PCIe 4.0 x16, ~26 GB/s D2H)

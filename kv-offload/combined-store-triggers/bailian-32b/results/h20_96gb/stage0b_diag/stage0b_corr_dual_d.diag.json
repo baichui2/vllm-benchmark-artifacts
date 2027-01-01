@@ -1,0 +1,635 @@
+{
+  "run_id": "smoke_dual_d",
+  "attempt_id": "",
+  "mode": "",
+  "trace_sha256": "",
+  "diag_script_sha256": "ef2eadf3f3ed6580a974706e8e6f8ee85fd4a25db5fd3199f0433557446e471a",
+  "scheduler_cls": "InstrumentedAsyncScheduler",
+  "scheduling_policy": "fcfs",
+  "wall_start_unix": 1798710168.597,
+  "wall_end_unix": 1798710196.814,
+  "bench_start_ns": 42922997683995225,
+  "bench_end_ns": 42923025901874366,
+  "steps": 578,
+  "timing_semantics_note": "kv_ready_scheduler_visible_ns measures scheduler-visible load completion on the subsequent step, not exact GPU DMA kernel completion; R_total=C_before-H_resume is estimated recompute span on resume; reexecuted_tokens_interval is high-watermark re-scheduled token span; line_jumps reflect observable waiting-queue admissions.",
+  "avg_running_reqs": 4.01,
+  "avg_waiting_reqs": 0.42,
+  "avg_waiting_for_remote_kvs": 0.01,
+  "avg_deferred_loads": 0.0,
+  "total_scheduled_tokens": 5496,
+  "ctx_scheduled_tokens": 3199,
+  "gen_scheduled_tokens": 2297,
+  "prompt_h2d_tokens_total": 1024,
+  "decode_h2d_tokens_total": 384,
+  "completed_prompt_h2d_tokens_total": 1024,
+  "completed_decode_h2d_tokens_total": 384,
+  "failed_load_events": 0,
+  "invalid_block_events": 0,
+  "failed_worker_jobs": 0,
+  "reexecuted_tokens_interval": {
+    "total": 126,
+    "prompt": 0,
+    "decode": 126
+  },
+  "episode_recompute_tokens": {
+    "episodes": 3,
+    "closed_t10_episodes": 3,
+    "incomplete_t10_episodes": 0,
+    "incomplete_reload_episodes": 0,
+    "preemption_store_blocked_episodes": 3,
+    "preemption_store_line_jumped_episodes": 1,
+    "any_line_jumped_episodes": 1,
+    "alloc_fail_episodes": 3,
+    "h2d_episodes": 2,
+    "decode_h2d_episodes": 2,
+    "R_total": 126,
+    "R_prompt": 0,
+    "R_decode": 126
+  },
+  "forensic_totals": {
+    "defer_calls_by_cause": {
+      "PREEMPTION_STORE_PENDING": 3,
+      "OTHER_STORE_PENDING": 0,
+      "LOAD_PENDING": 0,
+      "OTHER_LOOKUP_DEFER": 0
+    },
+    "defer_steps_by_cause": {
+      "PREEMPTION_STORE_PENDING": 3,
+      "OTHER_STORE_PENDING": 0,
+      "LOAD_PENDING": 0,
+      "OTHER_LOOKUP_DEFER": 0
+    },
+    "defer_blocker_combos": {
+      "PREEMPTION_STORE_PENDING": 3
+    },
+    "stale_output_pending_steps_sampled": 0,
+    "exact_alloc_fail_calls": 184,
+    "line_jump_pair_events_by_cause": {
+      "PREEMPTION_STORE_PENDING": 1,
+      "OTHER_STORE_PENDING": 0,
+      "LOAD_PENDING": 0,
+      "OTHER_LOOKUP_DEFER": 0
+    },
+    "line_jump_pair_blocks_by_cause": {
+      "PREEMPTION_STORE_PENDING": 10,
+      "OTHER_STORE_PENDING": 0,
+      "LOAD_PENDING": 0,
+      "OTHER_LOOKUP_DEFER": 0
+    },
+    "deduped_line_jump_allocations_all": 1,
+    "deduped_line_jump_blocks_all": 10,
+    "deduped_line_jump_allocations_by_cause": {
+      "PREEMPTION_STORE_PENDING": 1,
+      "OTHER_STORE_PENDING": 0,
+      "LOAD_PENDING": 0,
+      "OTHER_LOOKUP_DEFER": 0
+    },
+    "deduped_line_jump_blocks_by_cause": {
+      "PREEMPTION_STORE_PENDING": 10,
+      "OTHER_STORE_PENDING": 0,
+      "LOAD_PENDING": 0,
+      "OTHER_LOOKUP_DEFER": 0
+    },
+    "zero_block_jump_events_excluded": 0
+  },
+  "recovery_stages_ms": {
+    "store_visibility_ms": {
+      "count": 3,
+      "mean": 69.042,
+      "p50": 68.032,
+      "p95": 71.301,
+      "max": 71.664
+    },
+    "admission_delay_ms": {
+      "count": 3,
+      "mean": 3059.52,
+      "p50": 2536.676,
+      "p95": 4648.464,
+      "max": 4883.107
+    },
+    "reload_delay_ms": {
+      "count": 2,
+      "mean": 101.246,
+      "p50": 101.246,
+      "p95": 101.545,
+      "max": 101.578
+    },
+    "resume_to_first_tok_ms": {
+      "count": 3,
+      "mean": 277.236,
+      "p50": 122.919,
+      "p95": 590.488,
+      "max": 642.44
+    },
+    "total_recovery_ms": {
+      "count": 3,
+      "mean": 3473.806,
+      "p50": 2828.852,
+      "p95": 5412.111,
+      "max": 5699.14
+    }
+  },
+  "job_timeline": [
+    {
+      "job_id": 8,
+      "req_id": "corr_r5-9b19b095",
+      "preempt_idx": 1,
+      "trigger": "on_preemption",
+      "num_keys": 2,
+      "preempt_step": 197,
+      "T0_preempt_ns": 42923007052604740,
+      "T7_sched_visible_ns": 42923007124269122,
+      "T7_step": 198,
+      "T7_where": "post_output"
+    },
+    {
+      "job_id": 9,
+      "req_id": "corr_r4-965d1936",
+      "preempt_idx": 1,
+      "trigger": "on_preemption",
+      "num_keys": 1,
+      "preempt_step": 326,
+      "T0_preempt_ns": 42923011973556860,
+      "T7_sched_visible_ns": 42923012041588555,
+      "T7_step": 327,
+      "T7_where": "post_output"
+    },
+    {
+      "job_id": 10,
+      "req_id": "corr_r4-965d1936",
+      "preempt_idx": 1,
+      "trigger": "on_preemption",
+      "num_keys": 3,
+      "preempt_step": 326,
+      "T0_preempt_ns": 42923011973556860,
+      "T7_sched_visible_ns": 42923012041588555,
+      "T7_step": 327,
+      "T7_where": "post_output"
+    },
+    {
+      "job_id": 12,
+      "req_id": "corr_r5-9b19b095",
+      "preempt_idx": 2,
+      "trigger": "on_preemption",
+      "num_keys": 1,
+      "preempt_step": 332,
+      "T0_preempt_ns": 42923012751942144,
+      "T7_sched_visible_ns": 42923012819373465,
+      "T7_step": 333,
+      "T7_where": "post_output"
+    }
+  ],
+  "episodes": [
+    {
+      "req_id": "corr_r5-9b19b095",
+      "preempt_idx": 1,
+      "preempt_step": 197,
+      "T0_preempt_ns": 42923007052604740,
+      "T7_store_visible_ns": 42923007124269122,
+      "T8_lookup_eligible_ns": 42923007124619865,
+      "T9_alloc_succeed_ns": 42923012007726916,
+      "kv_ready_scheduler_visible_ns": 42923012109305184,
+      "T10_first_valid_tok_ns": 42923012751744929,
+      "close_reason": "first_valid_token_emitted",
+      "prompt_len": 512,
+      "C_before": 703,
+      "H_resume": 640,
+      "R_total": 63,
+      "R_prompt": 0,
+      "R_decode": 63,
+      "preempt_spill_job_ids": [
+        8
+      ],
+      "defer_calls_by_cause": {
+        "PREEMPTION_STORE_PENDING": 1
+      },
+      "defer_blocker_combos": {
+        "PREEMPTION_STORE_PENDING": 1
+      },
+      "stale_output_pending_steps": 0,
+      "line_jumps_by_cause": {},
+      "line_jump_blocks_by_cause": {},
+      "exact_alloc_failures": 127,
+      "first_alloc_fail_avail_blocks": 7,
+      "load_ext_tokens": 640,
+      "load_decode_tokens": 128,
+      "load_completed_decode_tokens": 128,
+      "load_failed": false,
+      "aborted_by_repreempt": false,
+      "store_visibility_ms": 71.664,
+      "admission_delay_ms": 4883.107,
+      "reload_delay_ms": 101.578,
+      "resume_to_first_tok_ms": 642.44,
+      "total_recovery_ms": 5699.14,
+      "events": [
+        {
+          "step": 197,
+          "t_ms": 0.029,
+          "event": "preempted",
+          "C_before": 703,
+          "out_toks": 192,
+          "free_blocks": 0
+        },
+        {
+          "step": 197,
+          "t_ms": 0.596,
+          "event": "spill_jobs_created",
+          "jobs": [
+            {
+              "job_id": 8,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 2
+            }
+          ]
+        },
+        {
+          "step": 198,
+          "t_ms": 32.752,
+          "event": "lookup_deferred",
+          "cause": "PREEMPTION_STORE_PENDING",
+          "blockers": [
+            "PREEMPTION_STORE_PENDING"
+          ],
+          "pending_jobs": [
+            {
+              "job_id": 8,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 2
+            }
+          ]
+        },
+        {
+          "step": 198,
+          "t_ms": 71.672,
+          "event": "spill_completion_visible_post_output",
+          "spill_jids": [
+            8
+          ]
+        },
+        {
+          "step": 199,
+          "t_ms": 72.022,
+          "event": "lookup_ready",
+          "local_hit": 448,
+          "ext_hit": 192,
+          "load_async": true,
+          "free_blocks": 7
+        },
+        {
+          "step": 199,
+          "t_ms": 72.09,
+          "event": "alloc_failed",
+          "avail_blocks": 7,
+          "num_new_tokens": 0
+        },
+        {
+          "step": 327,
+          "t_ms": 4955.125,
+          "event": "alloc_succeeded",
+          "consumed_blocks": 10,
+          "free_before": 11,
+          "free_after": 1,
+          "load_async": true
+        },
+        {
+          "step": 327,
+          "t_ms": 4955.169,
+          "event": "load_planned",
+          "start_tok": 0,
+          "ext_tokens": 640,
+          "decode_tokens": 128,
+          "is_async": true
+        },
+        {
+          "step": 330,
+          "t_ms": 5057.306,
+          "event": "resumed_into_running",
+          "H": 640,
+          "R_total": 63,
+          "R_decode": 63,
+          "out_toks_at_resume": 192
+        },
+        {
+          "step": 331,
+          "t_ms": 5699.163,
+          "event": "first_valid_token_emitted",
+          "new_out_toks": 193,
+          "emitted_this_step": 1
+        }
+      ]
+    },
+    {
+      "req_id": "corr_r4-965d1936",
+      "preempt_idx": 1,
+      "preempt_step": 326,
+      "T0_preempt_ns": 42923011973556860,
+      "T7_store_visible_ns": 42923012041588555,
+      "T8_lookup_eligible_ns": 42923012041900071,
+      "T9_alloc_succeed_ns": 42923014578576214,
+      "kv_ready_scheduler_visible_ns": 42923014679489343,
+      "T10_first_valid_tok_ns": 42923014802408389,
+      "close_reason": "first_valid_token_emitted",
+      "prompt_len": 512,
+      "C_before": 831,
+      "H_resume": 768,
+      "R_total": 63,
+      "R_prompt": 0,
+      "R_decode": 63,
+      "preempt_spill_job_ids": [
+        9,
+        10
+      ],
+      "defer_calls_by_cause": {
+        "PREEMPTION_STORE_PENDING": 1
+      },
+      "defer_blocker_combos": {
+        "PREEMPTION_STORE_PENDING": 1
+      },
+      "stale_output_pending_steps": 0,
+      "line_jumps_by_cause": {
+        "PREEMPTION_STORE_PENDING": 1
+      },
+      "line_jump_blocks_by_cause": {
+        "PREEMPTION_STORE_PENDING": 10
+      },
+      "exact_alloc_failures": 5,
+      "first_alloc_fail_avail_blocks": 1,
+      "load_ext_tokens": 768,
+      "load_decode_tokens": 256,
+      "load_completed_decode_tokens": 256,
+      "load_failed": false,
+      "aborted_by_repreempt": false,
+      "store_visibility_ms": 68.032,
+      "admission_delay_ms": 2536.676,
+      "reload_delay_ms": 100.913,
+      "resume_to_first_tok_ms": 122.919,
+      "total_recovery_ms": 2828.852,
+      "events": [
+        {
+          "step": 326,
+          "t_ms": 0.021,
+          "event": "preempted",
+          "C_before": 831,
+          "out_toks": 320,
+          "free_blocks": 0
+        },
+        {
+          "step": 326,
+          "t_ms": 0.454,
+          "event": "spill_jobs_created",
+          "jobs": [
+            {
+              "job_id": 9,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 1
+            },
+            {
+              "job_id": 10,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 3
+            }
+          ]
+        },
+        {
+          "step": 327,
+          "t_ms": 33.94,
+          "event": "lookup_deferred",
+          "cause": "PREEMPTION_STORE_PENDING",
+          "blockers": [
+            "PREEMPTION_STORE_PENDING"
+          ],
+          "pending_jobs": [
+            {
+              "job_id": 9,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 1
+            },
+            {
+              "job_id": 10,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 3
+            }
+          ]
+        },
+        {
+          "step": 327,
+          "t_ms": 34.184,
+          "event": "line_jump_admitted",
+          "cause": "PREEMPTION_STORE_PENDING",
+          "blockers": [
+            "PREEMPTION_STORE_PENDING"
+          ],
+          "jumper_req": "corr_r5-9b19b095",
+          "jumper_rank": 1,
+          "victim_rank": 0,
+          "consumed_blocks": 10,
+          "free_after": 1
+        },
+        {
+          "step": 327,
+          "t_ms": 68.044,
+          "event": "spill_completion_visible_post_output",
+          "spill_jids": [
+            9,
+            10
+          ]
+        },
+        {
+          "step": 328,
+          "t_ms": 68.347,
+          "event": "lookup_ready",
+          "local_hit": 64,
+          "ext_hit": 704,
+          "load_async": true,
+          "free_blocks": 1
+        },
+        {
+          "step": 328,
+          "t_ms": 68.379,
+          "event": "alloc_failed",
+          "avail_blocks": 1,
+          "num_new_tokens": 0
+        },
+        {
+          "step": 386,
+          "t_ms": 2605.021,
+          "event": "alloc_succeeded",
+          "consumed_blocks": 12,
+          "free_before": 13,
+          "free_after": 1,
+          "load_async": true
+        },
+        {
+          "step": 386,
+          "t_ms": 2605.044,
+          "event": "load_planned",
+          "start_tok": 0,
+          "ext_tokens": 768,
+          "decode_tokens": 256,
+          "is_async": true
+        },
+        {
+          "step": 389,
+          "t_ms": 2706.409,
+          "event": "resumed_into_running",
+          "H": 768,
+          "R_total": 63,
+          "R_decode": 63,
+          "out_toks_at_resume": 320
+        },
+        {
+          "step": 390,
+          "t_ms": 2828.867,
+          "event": "first_valid_token_emitted",
+          "new_out_toks": 321,
+          "emitted_this_step": 1
+        }
+      ]
+    },
+    {
+      "req_id": "corr_r5-9b19b095",
+      "preempt_idx": 2,
+      "preempt_step": 332,
+      "T0_preempt_ns": 42923012751942144,
+      "T7_store_visible_ns": 42923012819373465,
+      "T8_lookup_eligible_ns": 42923012819597988,
+      "T9_alloc_succeed_ns": 42923014578374809,
+      "kv_ready_scheduler_visible_ns": null,
+      "T10_first_valid_tok_ns": 42923014645368923,
+      "close_reason": "first_valid_token_emitted",
+      "prompt_len": 512,
+      "C_before": 704,
+      "H_resume": 704,
+      "R_total": 0,
+      "R_prompt": 0,
+      "R_decode": 0,
+      "preempt_spill_job_ids": [
+        12
+      ],
+      "defer_calls_by_cause": {
+        "PREEMPTION_STORE_PENDING": 1
+      },
+      "defer_blocker_combos": {
+        "PREEMPTION_STORE_PENDING": 1
+      },
+      "stale_output_pending_steps": 0,
+      "line_jumps_by_cause": {},
+      "line_jump_blocks_by_cause": {},
+      "exact_alloc_failures": 52,
+      "first_alloc_fail_avail_blocks": 11,
+      "load_ext_tokens": 0,
+      "load_decode_tokens": 0,
+      "load_completed_decode_tokens": 0,
+      "load_failed": false,
+      "aborted_by_repreempt": false,
+      "store_visibility_ms": 67.431,
+      "admission_delay_ms": 1758.777,
+      "reload_delay_ms": 0.0,
+      "resume_to_first_tok_ms": 66.349,
+      "total_recovery_ms": 1893.427,
+      "events": [
+        {
+          "step": 332,
+          "t_ms": 0.014,
+          "event": "preempted",
+          "C_before": 704,
+          "out_toks": 193,
+          "free_blocks": 0
+        },
+        {
+          "step": 332,
+          "t_ms": 0.322,
+          "event": "spill_jobs_created",
+          "jobs": [
+            {
+              "job_id": 12,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 1
+            }
+          ]
+        },
+        {
+          "step": 333,
+          "t_ms": 33.743,
+          "event": "lookup_deferred",
+          "cause": "PREEMPTION_STORE_PENDING",
+          "blockers": [
+            "PREEMPTION_STORE_PENDING"
+          ],
+          "pending_jobs": [
+            {
+              "job_id": 12,
+              "is_store": true,
+              "is_sync_load": false,
+              "trigger": "on_preemption",
+              "num_keys": 1
+            }
+          ]
+        },
+        {
+          "step": 333,
+          "t_ms": 67.44,
+          "event": "spill_completion_visible_post_output",
+          "spill_jids": [
+            12
+          ]
+        },
+        {
+          "step": 334,
+          "t_ms": 67.659,
+          "event": "lookup_ready",
+          "local_hit": 704,
+          "ext_hit": 0,
+          "load_async": false,
+          "free_blocks": 11
+        },
+        {
+          "step": 334,
+          "t_ms": 67.686,
+          "event": "alloc_failed",
+          "avail_blocks": 11,
+          "num_new_tokens": 1
+        },
+        {
+          "step": 386,
+          "t_ms": 1826.436,
+          "event": "alloc_succeeded",
+          "consumed_blocks": 12,
+          "free_before": 25,
+          "free_after": 13,
+          "load_async": false
+        },
+        {
+          "step": 386,
+          "t_ms": 1827.087,
+          "event": "resumed_into_running",
+          "H": 704,
+          "R_total": 0,
+          "R_decode": 0,
+          "out_toks_at_resume": 193
+        },
+        {
+          "step": 387,
+          "t_ms": 1893.447,
+          "event": "first_valid_token_emitted",
+          "new_out_toks": 194,
+          "emitted_this_step": 1
+        }
+      ]
+    }
+  ]
+}

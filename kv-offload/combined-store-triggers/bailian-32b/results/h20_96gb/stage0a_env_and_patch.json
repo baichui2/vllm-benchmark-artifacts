@@ -1,0 +1,126 @@
+{
+  "suite_version": "h20_bailian_v4",
+  "env": {
+    "suite_version": "h20_bailian_v4",
+    "python_version": "3.13.15",
+    "python_recommended_ok": true,
+    "torch_version": "2.14.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_hw_identity": "0, NVIDIA H20, 97871 MiB, 580.65.06, 5, 16",
+    "machine_id_anon": "9b351c68ceeaa10a",
+    "shm": {
+      "total_gib": 75.0,
+      "free_gib": 75.0,
+      "meets_min_gib": true
+    },
+    "ram_total_gib": 1239.42,
+    "ram_avail_gib": 799.08,
+    "effective_ram_gib": 150.0,
+    "cgroup_v2": {
+      "memory_max_raw": "161061273600",
+      "memory_max_gib": 150.0,
+      "memory_current_gib": 0.57,
+      "memory_peak_gib": null,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "cpu_max": "1600000 100000",
+      "cpuset_cpus_effective": "0-127",
+      "rlimit_memlock_soft": -1,
+      "rlimit_memlock_hard": -1
+    },
+    "disk_checked_path": "/root/autodl-tmp/results_v4_bailian",
+    "disk_free_gib": 120.73,
+    "gpu_query": "0, NVIDIA H20, 97871 MiB, 97357 MiB, 580.65.06, 5, 16",
+    "gpu_numa_node": "1",
+    "competing_gpu_procs": "",
+    "warnings": []
+  },
+  "patch": {
+    "pr": 79003,
+    "expected_base_commit": "52d2113ba464b1ad973aeac92d141e17e65ba8cb",
+    "expected_head_commit": "4e0c0865c3b04d1f110fc8c373650dfa54a3856f",
+    "vllm_version": "0.36.0rc1.dev1181+g52d2113ba",
+    "expected_vllm_version": "0.36.0rc1.dev1181+g52d2113ba",
+    "vllm_version_ok": true,
+    "prod_patch_sha256": "96dc39e836e5ccf45e6c1cae96aa3a93fb65e1df4e046549a5d0f684b552fa2b",
+    "prod_patch_sha_ok": true,
+    "vllm_root": "/root/autodl-tmp/venv-h20-py313/lib/python3.13/site-packages",
+    "all_patched": true,
+    "all_8_files_patched": true,
+    "all_base": false,
+    "actual_prod_files_digest": "96716228b7d1eec3a08408ba63b13aec6cdc73fa12746ffbe9b87c94f1dc5269",
+    "files": {
+      "vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py": {
+        "state": "patched",
+        "actual_sha256": "a4f4d47ca91ba3906da6bea068f43caff86c738ca007c6f79dd65e454a44bf00",
+        "expected_patched_sha256": "a4f4d47ca91ba3906da6bea068f43caff86c738ca007c6f79dd65e454a44bf00",
+        "expected_base_sha256": "b54e3eeb4f812d8acbe0f1f9cabfff9b2dafded081d002becff8d6c57e58945e"
+      },
+      "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py": {
+        "state": "patched",
+        "actual_sha256": "4294394309bcbb7756ba1f45731a7eb942ca7e36f6299fddb4ac17721c77b4d3",
+        "expected_patched_sha256": "4294394309bcbb7756ba1f45731a7eb942ca7e36f6299fddb4ac17721c77b4d3",
+        "expected_base_sha256": "37fcc197904bef4251080fdb5cb3d963c29b750ec841cdc779327ea3f534837e"
+      },
+      "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/state.py": {
+        "state": "patched",
+        "actual_sha256": "ceb735ae3665d7b8daf5e7a20841bcf5bf38d276447305e32f72af9ec72a004c",
+        "expected_patched_sha256": "ceb735ae3665d7b8daf5e7a20841bcf5bf38d276447305e32f72af9ec72a004c",
+        "expected_base_sha256": "35f38a2db969fef193a32cb75901438393114a8d423913026765ed5189ee8746"
+      },
+      "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/base.py": {
+        "state": "patched",
+        "actual_sha256": "761db8567f3ed2556eea53acc69a3bd10d20e2af1f8fc68a04a3251f6f3d6d3b",
+        "expected_patched_sha256": "761db8567f3ed2556eea53acc69a3bd10d20e2af1f8fc68a04a3251f6f3d6d3b",
+        "expected_base_sha256": "9af7853610ef71ec275cca5df56597686ee81ef879f9bffcb76d8e7d03fdc22b"
+      },
+      "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_preemption.py": {
+        "state": "patched",
+        "actual_sha256": "7acb6e3dedcf6c72ff38279831ce62701c0144600d69a44dc270b42c8edf29ca",
+        "expected_patched_sha256": "7acb6e3dedcf6c72ff38279831ce62701c0144600d69a44dc270b42c8edf29ca",
+        "expected_base_sha256": "08b087f62add7f494c307862db085706c2988e453127b301ffb33e35455e3c31"
+      },
+      "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py": {
+        "state": "patched",
+        "actual_sha256": "bf0b774ad37886097ec44ca128a1b917e9e9433a550a0fecceb9a725f5d8556f",
+        "expected_patched_sha256": "bf0b774ad37886097ec44ca128a1b917e9e9433a550a0fecceb9a725f5d8556f",
+        "expected_base_sha256": "51a1b5ab577ce7d1000580af88592950e6df8bad241ea1b4493d0235b3002134"
+      },
+      "vllm/v1/kv_offload/base.py": {
+        "state": "patched",
+        "actual_sha256": "847a1c102a6c7207afc2020912ea810d41531de7bdf739cfd2f86af50f4f03b7",
+        "expected_patched_sha256": "847a1c102a6c7207afc2020912ea810d41531de7bdf739cfd2f86af50f4f03b7",
+        "expected_base_sha256": "7ff5ebcd54a8d813de75d557b371006d8d217132e1df9e99746241eff54f29eb"
+      },
+      "vllm/v1/kv_offload/config.py": {
+        "state": "patched",
+        "actual_sha256": "df0faf2b5d784fb4a0c3480486e046672298ed13b456bf5e98af07f2fc443dd3",
+        "expected_patched_sha256": "df0faf2b5d784fb4a0c3480486e046672298ed13b456bf5e98af07f2fc443dd3",
+        "expected_base_sha256": "3b543d6300c9965e8748048142bab18d2f8b1fcbe8bfc56ddce48d72d6813e6b"
+      }
+    },
+    "mismatches": []
+  },
+  "env_fingerprint": "c9be99acc301ce130dcbe22be4c48243ef9ce11849dfe70128146aca1c56394f",
+  "env_fingerprint_fields": {
+    "suite_version": "h20_bailian_v4",
+    "python_version": "3.13.15",
+    "torch_version": "2.14.0+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA H20",
+    "gpu_hw_identity": "0, NVIDIA H20, 97871 MiB, 580.65.06, 5, 16",
+    "machine_id_anon": "9b351c68ceeaa10a",
+    "vllm_version": "0.36.0rc1.dev1181+g52d2113ba",
+    "prod_files_digest": "96716228b7d1eec3a08408ba63b13aec6cdc73fa12746ffbe9b87c94f1dc5269",
+    "model_revision": "hf-9216db5781bf21249d130ec9da846c4624c16137",
+    "numactl_prefix": "",
+    "vllm_cache_root": "/root/autodl-tmp/cache/vllm"
+  },
+  "stage0a_passed": true
+}
